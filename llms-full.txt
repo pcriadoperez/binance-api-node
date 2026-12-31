@@ -607,6 +607,8 @@ Auth: `public` needs no credentials, `api-key` needs `apiKey`, `signed` needs `a
 - `travelRuleVaspList` — `GET /sapi/v1/localentity/vasp` — signed — VASP list (for local entities that require travel rule) (supporting network)
 - `travelRuleCountryList` — `GET /sapi/v1/localentity/country/list` — signed — Get Country List
 - `travelRuleRegionList` — `GET /sapi/v1/localentity/region/list` — signed — Get Region List. Params: countryCode
+- `fiatOrders` — `GET /sapi/v1/fiat/orders` — signed — Get Fiat Deposit/Withdraw History. Params: transactionType (0 deposit, 1 withdraw), beginTime?, endTime?, page?, rows?
+- `fiatPayments` — `GET /sapi/v1/fiat/payments` — signed — Get Fiat Payments History. Params: transactionType (0 buy, 1 sell), beginTime?, endTime?, page?, rows?
 - `savingsAccount` — `GET /sapi/v1/lending/union/account` — signed — not in the current official Binance connector catalogue
 - `savingsPurchase` — `POST /sapi/v1/lending/union/purchase` — signed — not in the current official Binance connector catalogue
 - `savingsRedeem` — `POST /sapi/v1/lending/union/redeem` — signed — not in the current official Binance connector catalogue

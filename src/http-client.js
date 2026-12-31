@@ -754,6 +754,14 @@ export default opts => {
         travelRuleCountryList: payload => privCall('/sapi/v1/localentity/country/list', payload),
         travelRuleRegionList: payload => privCall('/sapi/v1/localentity/region/list', payload),
 
+        // Fiat endpoints
+        fiatOrders: payload =>
+            checkParams('fiatOrders', payload, ['transactionType']) &&
+            privCall('/sapi/v1/fiat/orders', payload),
+        fiatPayments: payload =>
+            checkParams('fiatPayments', payload, ['transactionType']) &&
+            privCall('/sapi/v1/fiat/payments', payload),
+
         // Convert endpoints
         convertExchangeInfo: payload => optKeyCall('/sapi/v1/convert/exchangeInfo', payload),
         convertAssetInfo: payload => privCall('/sapi/v1/convert/assetInfo', payload),
