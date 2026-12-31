@@ -92,7 +92,7 @@ const closeUser = await client.ws.user(event => console.log(event.eventType))
 
 ## REST method reference
 
-521 methods, all called as `client.<method>(payload)`. Format: method, HTTP verb and path, auth, description. `Params:` lists the documented payload keys and `?` marks optional ones. `recvWindow` is accepted by every signed method and is omitted below.
+523 methods, all called as `client.<method>(payload)`. Format: method, HTTP verb and path, auth, description. `Params:` lists the documented payload keys and `?` marks optional ones. `recvWindow` is accepted by every signed method and is omitted below.
 
 Auth: `public` needs no credentials, `api-key` needs `apiKey`, `signed` needs `apiKey` plus `apiSecret` (or `privateKey`).
 
