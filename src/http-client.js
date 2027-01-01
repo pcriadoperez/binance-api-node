@@ -39,6 +39,15 @@ if (isNode) {
     /* eslint-enable no-undef */
 }
 
+/**
+ * Fetch options that abort a request after `timeout` milliseconds, body included
+ */
+const timeoutOptions = timeout => {
+    if (!timeout) return {}
+    // node-fetch has its own `timeout` option, the native fetch takes a signal
+    return isNode ? { timeout } : { signal: AbortSignal.timeout(timeout) }
+}
+
 const getEndpoint = (endpoints, path, testnet, forceDelivery) => {
     // `/futures/data/*` statistics exist on both the USDⓈ-M and the COIN-M hosts,
     // `forceDelivery` selects the COIN-M one
@@ -194,12 +203,13 @@ const futuresP = () => {
  * @returns {object} The api response
  */
 const publicCall =
-    ({ proxy, endpoints, testnet, forceDelivery }) =>
+    ({ proxy, endpoints, testnet, forceDelivery, timeout }) =>
     (path, data, method = 'GET', headers = {}) => {
         const fetchOptions = {
             method,
             json: true,
             headers,
+            ...timeoutOptions(timeout),
         }
 
         // Only add proxy agent in Node.js environment
@@ -254,6 +264,7 @@ const privateCall =
         getTime = defaultGetTime,
         pubCall,
         testnet,
+        timeout,
     }) =>
     (path, payload = {}, method = 'GET', noData, noExtra) => {
         if (!apiKey || (!apiSecret && !privateKey)) {
@@ -299,6 +310,7 @@ const privateCall =
                     method,
                     headers: { 'X-MBX-APIKEY': apiKey },
                     json: true,
+                    ...timeoutOptions(timeout),
                 }
 
                 // Only add proxy agent in Node.js environment
