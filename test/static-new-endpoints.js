@@ -992,6 +992,22 @@ const ENDPOINTS = [
         { countryCode: 'x' },
         true,
     ],
+    [
+        'fiatOrders',
+        'GET',
+        'api.binance.com',
+        '/sapi/v1/fiat/orders',
+        { transactionType: 0, rows: 10 },
+        true,
+    ],
+    [
+        'fiatPayments',
+        'GET',
+        'api.binance.com',
+        '/sapi/v1/fiat/payments',
+        { transactionType: '1', page: 1 },
+        true,
+    ],
     ['convertExchangeInfo', 'GET', 'api.binance.com', '/sapi/v1/convert/exchangeInfo', {}, false],
     ['convertAssetInfo', 'GET', 'api.binance.com', '/sapi/v1/convert/assetInfo', {}, true],
     [

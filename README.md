@@ -5750,6 +5750,8 @@ Each method takes a single optional payload object with the parameters listed in
 | `travelRuleVaspList` | `GET /sapi/v1/localentity/vasp` | VASP list (for local entities that require travel rule) (supporting network) | - |
 | `travelRuleCountryList` | `GET /sapi/v1/localentity/country/list` | Get Country List | - |
 | `travelRuleRegionList` | `GET /sapi/v1/localentity/region/list` | Get Region List | countryCode |
+| `fiatOrders` | `GET /sapi/v1/fiat/orders` | Get Fiat Deposit/Withdraw History (`transactionType`: 0 deposit, 1 withdraw) | transactionType |
+| `fiatPayments` | `GET /sapi/v1/fiat/payments` | Get Fiat Payments History (`transactionType`: 0 buy, 1 sell) | transactionType |
 
 
 #### Convert endpoints

@@ -592,6 +592,42 @@ export interface AccountEndpoints extends BinanceRestClient {
     }>;
     lastUpdated: number;
   }>;
+  fiatOrders(payload: { transactionType: 0 | 1 | '0' | '1'; beginTime?: number | string; endTime?: number | string; page?: number | string; rows?: number | string; recvWindow?: number | string; }): Promise<{
+    code: string;
+    message: string;
+    data: Array<{
+      orderNo: string;
+      fiatCurrency: string;
+      indicatedAmount: string;
+      amount: string;
+      totalFee: string;
+      method: string;
+      status: string;
+      createTime: number;
+      updateTime: number;
+    }>;
+    total: number;
+    success: boolean;
+  }>;
+  fiatPayments(payload: { transactionType: 0 | 1 | '0' | '1'; beginTime?: number | string; endTime?: number | string; page?: number | string; rows?: number | string; recvWindow?: number | string; }): Promise<{
+    code: string;
+    message: string;
+    data: Array<{
+      orderNo: string;
+      sourceAmount: string;
+      fiatCurrency: string;
+      obtainAmount: string;
+      cryptoCurrency: string;
+      totalFee: string;
+      price: string;
+      status: string;
+      paymentMethod: string;
+      createTime: number;
+      updateTime: number;
+    }>;
+    total: number;
+    success: boolean;
+  }>;
   convertExchangeInfo(payload?: { fromAsset?: string; toAsset?: string; }): Promise<Array<{
     fromAsset: string;
     toAsset: string;
